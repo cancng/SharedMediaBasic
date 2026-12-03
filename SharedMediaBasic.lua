@@ -24,3 +24,12 @@ LSM:Register(STATUSBAR, "Melli Dark", path .. "MelliDark")
 -- The gray one takes the bar color; the other keeps Blizzard's gold.
 LSM:Register(STATUSBAR, "Blizzard Castbar",        path .. "BlizzardCastbar")
 LSM:Register(STATUSBAR, "Blizzard Castbar (Gray)", path .. "BlizzardCastbarGray")
+
+-- Forever minimap frame as a square border (backdrop edgeFile) for square minimaps.
+-- Built from the cross-section of the round frame UI-HUD-Minimap-Frame-Circle
+-- (Interface\HUD\UIMinimap2xC60, file 8026708): each edge is taken from its side of the
+-- ring (top at 12 o'clock, right at 3...), so the lighting matches, with mitered corners.
+-- 256x32, the 8 standard backdrop segments of 32px.
+local BORDER = LSM.MediaType.BORDER
+
+LSM:Register(BORDER, "Blizzard Minimap Border", [[Interface\Addons\SharedMediaBasic\minimap\MinimapBorder]])
